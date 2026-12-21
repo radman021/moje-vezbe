@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6f3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Moje vežbe</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <p id="notice" role="status"></p>
+    <section id="today" aria-labelledby="today-title">
+      <header><h1 id="today-title">Danas</h1><p id="today-date"></p></header>
+      <section class="card" id="workout"></section>
+      <section class="card" id="breaks"></section>
+      <details class="card" id="schedule">
+        <summary>Nedeljni raspored</summary>
+        <form id="schedule-form">
+          <div id="schedule-days"></div>
+          <button type="submit" class="primary">Sačuvaj raspored</button>
+        </form>
+      </details>
+    </section>
+    <section id="history" aria-labelledby="history-title" hidden>
+      <header><h1 id="history-title">Istorija</h1></header>
+      <section class="card" aria-label="Mesečni kalendar">
+        <div class="month-bar">
+          <button id="previous" aria-label="Prethodni mesec">‹</button>
+          <h2 id="month" aria-live="polite"></h2>
+          <button id="next" aria-label="Sledeći mesec">›</button>
+        </div>
+        <div class="calendar weekdays" aria-hidden="true">
+          <span>Pon</span><span>Uto</span><span>Sre</span><span>Čet</span><span>Pet</span><span>Sub</span><span>Ned</span>
+        </div>
+        <div class="calendar" id="calendar"></div>
+        <p class="legend">1 Dan 1 · 2 Dan 2 · – Odmor · ? Bez rasporeda<br>✓ Trening urađen · <span class="break-mark">●</span> Pauze urađene</p>
+      </section>
+      <section class="card" id="selected" aria-label="Izabrani datum"></section>
+    </section>
+  </main>
+  <nav aria-label="Glavna navigacija">
+    <button data-screen="today" aria-current="page">Danas</button>
+    <button data-screen="history">Istorija</button>
+  </nav>
+</body>
+</html>
